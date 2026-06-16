@@ -1,0 +1,19 @@
+[ {
+  "code" : "P3",
+  "name" : "Keyboard",
+  "price" : 800000,
+  "stock" : 30,
+  "categoryId" : "1"
+}, {
+  "code" : "P1",
+  "name" : "Laptop",
+  "price" : 20000000,
+  "stock" : 10,
+  "categoryId" : "1"
+}, {
+  "code" : "P2",
+  "name" : "Mouse",
+  "price" : 500000,
+  "stock" : 20,
+  "categoryId" : "1"
+} ]

@@ -59,6 +59,17 @@ public class CustomerRepository {
         }
     }
 
+    public void deleteByMobile(String mobileNumber) {
+        List<Customer> customers = findAll();
+        boolean removed = customers.removeIf(customer -> customer.getMobile().equals(mobileNumber));
+
+        if (removed) {
+            FileUtils.writeToFile(FILE_PATH, customers);
+        } else {
+            System.out.println("Customer with mobile number " + mobileNumber + " not found for deletion.");
+        }
+    }
+
     public boolean update(Customer updatedCustomer) {
         List<Customer> customers = findAll();
 

@@ -1,0 +1,37 @@
+[ {
+  "id" : "O3",
+  "customerId" : "C30",
+  "orderDate" : "2024-01-10",
+  "totalAmount" : 700,
+  "items" : [ {
+    "productId" : "P3",
+    "productName" : "Product 3",
+    "quantity" : 1,
+    "unitPrice" : 700,
+    "totalPrice" : 700
+  } ]
+}, {
+  "id" : "O1",
+  "customerId" : "C1",
+  "orderDate" : "2024-01-01",
+  "totalAmount" : 2500,
+  "items" : [ {
+    "productId" : "P1",
+    "productName" : "Product 1",
+    "quantity" : 2,
+    "unitPrice" : 1000,
+    "totalPrice" : 2000
+  }, {
+    "productId" : "P2",
+    "productName" : "Product 2",
+    "quantity" : 1,
+    "unitPrice" : 500,
+    "totalPrice" : 500
+  } ]
+}, {
+  "id" : "O2",
+  "customerId" : "C10",
+  "orderDate" : "2024-01-02",
+  "totalAmount" : 0,
+  "items" : [ ]
+} ]

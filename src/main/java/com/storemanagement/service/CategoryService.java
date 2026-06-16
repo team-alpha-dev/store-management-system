@@ -1,0 +1,35 @@
+package com.storemanagement.service;
+
+import com.storemanagement.model.Category;
+import com.storemanagement.repository.CategoryRepository;
+import com.storemanagement.util.Validators;
+
+import java.util.List;
+
+public class CategoryService extends AbstractService {
+    private  final CategoryRepository categoryRepository;
+
+    public CategoryService(CategoryRepository categoryRepository){
+        this.categoryRepository=categoryRepository;
+
+    }
+
+    public void createCategory(Category category){
+        Validators.validateCategory(category);
+        categoryRepository.save(category);
+        notifyObservers();
+
+
+    }
+    public void deleteCategory(String id){
+        categoryRepository.deleteById(id);
+        notifyObservers();
+
+
+    }
+    public List<Category> getAllCategories(){
+        return categoryRepository.findAll();
+
+
+    }
+}

@@ -1,0 +1,40 @@
+package com.storemanagement.service;
+
+import com.storemanagement.model.Customer;
+import com.storemanagement.repository.CustomerRepository;
+import com.storemanagement.util.Validators;
+
+import java.util.List;
+
+public class CustomerService extends AbstractService {
+
+    private final CustomerRepository customerRepository;
+
+    public CustomerService(CustomerRepository customerRepository) {
+        this.customerRepository = customerRepository;
+    }
+
+    public void createCustomer(Customer customer) {
+        Validators.validateCustomer(customer);
+        customerRepository.save(customer);
+        notifyObservers();
+    }
+
+    public void removeCustomer(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("Input for removal cannot be empty.");
+        }
+
+        if (Validators.isValidMobile(input)) {
+            customerRepository.deleteByMobile(input);
+        } else {
+            customerRepository.deleteById(input);
+        }
+
+        notifyObservers();
+    }
+
+    public List<Customer> getAllCustomers() {
+        return customerRepository.findAll();
+    }
+}
