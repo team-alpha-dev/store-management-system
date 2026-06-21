@@ -34,4 +34,34 @@
   "orderDate" : "2024-01-02",
   "totalAmount" : 0,
   "items" : [ ]
+}, {
+  "id" : "ORD-1782039349136",
+  "customerId" : "C2",
+  "orderDate" : "2026/06/21 03:55:49",
+  "totalAmount" : 1600000,
+  "items" : [ {
+    "productId" : "P3",
+    "productName" : "Keyboard",
+    "quantity" : 2,
+    "unitPrice" : 800000,
+    "totalPrice" : 1600000
+  } ]
+}, {
+  "id" : "ORD-1782039468521",
+  "customerId" : "C3",
+  "orderDate" : "2026/06/21 03:57:48",
+  "totalAmount" : 120000000,
+  "items" : [ {
+    "productId" : "P1",
+    "productName" : "Laptop",
+    "quantity" : 3,
+    "unitPrice" : 20000000,
+    "totalPrice" : 60000000
+  }, {
+    "productId" : "P1",
+    "productName" : "Laptop",
+    "quantity" : 3,
+    "unitPrice" : 20000000,
+    "totalPrice" : 60000000
+  } ]
 } ]

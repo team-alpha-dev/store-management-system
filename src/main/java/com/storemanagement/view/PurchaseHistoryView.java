@@ -14,6 +14,8 @@ public class PurchaseHistoryView extends JPanel {
     private JButton deleteButton;
     private JButton bulkDeleteButton;
     private JButton refreshButton;
+    // این همون دکمه خجالتیه که قایمش کرده بودی!
+    private JButton btnExportPdf;
 
     public PurchaseHistoryView() {
         setupUI();
@@ -22,7 +24,6 @@ public class PurchaseHistoryView extends JPanel {
     private void setupUI() {
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
 
         JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
         topPanel.add(new JLabel("از تاریخ:"));
@@ -54,9 +55,16 @@ public class PurchaseHistoryView extends JPanel {
         bulkDeleteButton = new JButton("حذف همگانی");
         refreshButton = new JButton("بروزرسانی");
 
+
+        btnExportPdf = new JButton("دریافت فاکتور PDF");
+
+        btnExportPdf.setForeground(new Color(200, 0, 0));
+
+
         bottomPanel.add(deleteButton);
         bottomPanel.add(bulkDeleteButton);
         bottomPanel.add(refreshButton);
+        bottomPanel.add(btnExportPdf);
 
         add(bottomPanel, BorderLayout.SOUTH);
 
@@ -74,12 +82,14 @@ public class PurchaseHistoryView extends JPanel {
     public JButton getDeleteButton() { return deleteButton; }
     public JButton getBulkDeleteButton() { return bulkDeleteButton; }
     public JButton getRefreshButton() { return refreshButton; }
+    // اینم متد گتری که جا مونده بود تا Controller بتونه روش کلیک‌لیسنر بندازه:
+    public JButton getBtnExportPdf() { return btnExportPdf; }
 
     public static void main(String[] args) {
 
         try {
-            UIManager.setLookAndFeel(new com.formdev.flatlaf.FlatLightLaf());
 
+            UIManager.setLookAndFeel(new com.formdev.flatlaf.FlatLightLaf());
 
             java.util.Enumeration<Object> keys = UIManager.getDefaults().keys();
             Font font = new Font("Tahoma", Font.PLAIN, 12);
@@ -94,11 +104,9 @@ public class PurchaseHistoryView extends JPanel {
             System.err.println("ای وای! تم لود نشد: " + ex.getMessage());
         }
 
-
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("تست پنل تاریخچه خرید");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-
 
             PurchaseHistoryView view = new PurchaseHistoryView();
             frame.add(view);
@@ -110,6 +118,5 @@ public class PurchaseHistoryView extends JPanel {
             frame.setVisible(true);
         });
     }
-
 }
 
