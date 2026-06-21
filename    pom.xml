@@ -18,7 +18,6 @@
     </properties>
 
     <dependencies>
-
         <!-- Jackson برای کار با JSON -->
         <dependency>
             <groupId>com.fasterxml.jackson.core</groupId>
@@ -26,11 +25,25 @@
             <version>2.15.2</version>
         </dependency>
 
-        <!-- Jalali Calendar برای تاریخ شمسی -->
+        <!-- Jalali Calendar -->
         <dependency>
             <groupId>com.github.eloyzone</groupId>
             <artifactId>jalali-calendar</artifactId>
             <version>1.0.0</version>
+        </dependency>
+
+        <!-- ICU4J برای تاریخ شمسی -->
+        <dependency>
+            <groupId>com.ibm.icu</groupId>
+            <artifactId>icu4j</artifactId>
+            <version>74.2</version>
+        </dependency>
+
+        <!-- FlatLaf برای ظاهر مدرن -->
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.4.1</version>
         </dependency>
 
         <!-- JUnit 5 برای تست -->
@@ -40,12 +53,10 @@
             <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
-
     </dependencies>
 
     <build>
         <plugins>
-            <!-- فعال‌سازی JUnit 5 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>

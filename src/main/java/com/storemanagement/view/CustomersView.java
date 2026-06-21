@@ -18,12 +18,20 @@ public class CustomersView extends JPanel {
         setLayout(new BorderLayout(10, 10));
         applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
+
         initTable();
         initBottomPanel();
     }
 
     private void initTable() {
-        String[] columns = {"شناسه مشتری", "نام و نام خانوادگی", "شماره تماس", "آدرس"};
+
+        String[] columns = {
+                "شناسه مشتری",
+                "نام",
+                "نام خانوادگی",
+                "شماره موبایل"
+        };
+
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -42,6 +50,7 @@ public class CustomersView extends JPanel {
     }
 
     private void initBottomPanel() {
+
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
         bottomPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
@@ -52,6 +61,7 @@ public class CustomersView extends JPanel {
 
         btnAdd.setBackground(new Color(46, 204, 113));
         btnAdd.setForeground(Color.WHITE);
+
         btnDelete.setBackground(new Color(231, 76, 60));
         btnDelete.setForeground(Color.WHITE);
 
@@ -63,14 +73,32 @@ public class CustomersView extends JPanel {
         add(bottomPanel, BorderLayout.SOUTH);
     }
 
-    public JTable getCustomerTable() { return customerTable; }
-    public DefaultTableModel getTableModel() { return tableModel; }
-    public JButton getBtnAdd() { return btnAdd; }
-    public JButton getBtnEdit() { return btnEdit; }
-    public JButton getBtnDelete() { return btnDelete; }
-    public JButton getBtnRefresh() { return btnRefresh; }
+    public JTable getCustomerTable() {
+        return customerTable;
+    }
+
+    public DefaultTableModel getTableModel() {
+        return tableModel;
+    }
+
+    public JButton getBtnAdd() {
+        return btnAdd;
+    }
+
+    public JButton getBtnEdit() {
+        return btnEdit;
+    }
+
+    public JButton getBtnDelete() {
+        return btnDelete;
+    }
+
+    public JButton getBtnRefresh() {
+        return btnRefresh;
+    }
 
     public static void main(String[] args) {
+
         try {
             UIManager.setLookAndFeel(new FlatLightLaf());
             UIManager.put("defaultFont", new Font("Tahoma", Font.PLAIN, 14));
@@ -80,6 +108,7 @@ public class CustomersView extends JPanel {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(800, 500);
         frame.setLocationRelativeTo(null);
+
         frame.add(new CustomersView());
         frame.setVisible(true);
     }

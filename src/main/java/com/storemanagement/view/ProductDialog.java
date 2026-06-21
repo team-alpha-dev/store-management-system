@@ -1,6 +1,5 @@
 package com.storemanagement.view;
 
-import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.*;
 import java.awt.*;
 
@@ -11,62 +10,72 @@ public class ProductDialog extends JDialog {
     private JTextField txtPrice;
     private JSpinner spnStock;
     private JComboBox<String> cmbCategory;
+
     private JButton btnOk;
     private JButton btnCancel;
 
+    private boolean confirmed = false;
+
     public ProductDialog(Frame owner, String title) {
         super(owner, title, true);
-        setSize(400, 350);
-        setLocationRelativeTo(owner);
-        setResizable(false);
-        applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         initUI();
     }
 
     private void initUI() {
-        setLayout(new BorderLayout(10, 10));
 
-        JPanel formPanel = new JPanel(new GridLayout(5, 2, 10, 15));
-        formPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-        formPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        setSize(400, 350);
+        setLocationRelativeTo(getOwner());
+        setLayout(new BorderLayout());
 
-        formPanel.add(new JLabel("کد کالا:"));
+        JPanel form = new JPanel(new GridLayout(5,2,10,10));
+        form.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
+
         txtCode = new JTextField();
-        txtCode.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        formPanel.add(txtCode);
-
-        formPanel.add(new JLabel("نام کالا:"));
         txtName = new JTextField();
-        txtName.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        formPanel.add(txtName);
-
-        formPanel.add(new JLabel("قیمت (ریال):"));
         txtPrice = new JTextField();
-        txtPrice.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        formPanel.add(txtPrice);
-
-        formPanel.add(new JLabel("موجودی:"));
-        spnStock = new JSpinner(new SpinnerNumberModel(0, 0, 100000, 1));
-        spnStock.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        formPanel.add(spnStock);
-
-        formPanel.add(new JLabel("دسته‌بندی:"));
+        spnStock = new JSpinner(new SpinnerNumberModel(0,0,100000,1));
         cmbCategory = new JComboBox<>();
-        cmbCategory.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        formPanel.add(cmbCategory);
 
-        add(formPanel, BorderLayout.CENTER);
+        form.add(new JLabel("کد کالا"));
+        form.add(txtCode);
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
-        buttonPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        form.add(new JLabel("نام کالا"));
+        form.add(txtName);
+
+        form.add(new JLabel("قیمت"));
+        form.add(txtPrice);
+
+        form.add(new JLabel("موجودی"));
+        form.add(spnStock);
+
+        form.add(new JLabel("دسته بندی"));
+        form.add(cmbCategory);
+
+        add(form,BorderLayout.CENTER);
+
+        JPanel buttons = new JPanel();
 
         btnOk = new JButton("تایید");
         btnCancel = new JButton("انصراف");
 
-        buttonPanel.add(btnOk);
-        buttonPanel.add(btnCancel);
+        buttons.add(btnOk);
+        buttons.add(btnCancel);
 
-        add(buttonPanel, BorderLayout.SOUTH);
+        add(buttons,BorderLayout.SOUTH);
+
+        btnOk.addActionListener(e -> {
+            confirmed = true;
+            dispose();
+        });
+
+        btnCancel.addActionListener(e -> {
+            confirmed = false;
+            dispose();
+        });
+    }
+
+    public boolean isConfirmed() {
+        return confirmed;
     }
 
     public JTextField getTxtCode() { return txtCode; }
@@ -74,18 +83,4 @@ public class ProductDialog extends JDialog {
     public JTextField getTxtPrice() { return txtPrice; }
     public JSpinner getSpnStock() { return spnStock; }
     public JComboBox<String> getCmbCategory() { return cmbCategory; }
-    public JButton getBtnOk() { return btnOk; }
-    public JButton getBtnCancel() { return btnCancel; }
-
-    public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(new FlatLightLaf());
-            UIManager.put("defaultFont", new Font("Tahoma", Font.PLAIN, 14));
-        } catch (Exception ignored) {}
-
-        ProductDialog dialog = new ProductDialog(null, "افزودن کالای جدید");
-        dialog.setVisible(true);
-        System.exit(0);
-    }
 }
-

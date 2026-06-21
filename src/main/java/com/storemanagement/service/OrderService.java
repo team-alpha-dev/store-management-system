@@ -72,4 +72,12 @@ public class OrderService extends AbstractService {
     public List<Order> findOrdersByCustomerId(String customerId) {
         return orderRepository.findByCustomerId(customerId);
     }
+
+    public List<Order> getAllOrders() {
+        return orderRepository.findAll();
+    }
+
+
+
+
 }

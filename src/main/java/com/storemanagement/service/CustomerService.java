@@ -20,6 +20,17 @@ public class CustomerService extends AbstractService {
         notifyObservers();
     }
 
+    public void updateCustomer(Customer customer) {
+        Validators.validateCustomer(customer);
+
+        boolean updated = customerRepository.update(customer);
+        if (!updated) {
+            throw new IllegalArgumentException("Customer not found for update.");
+        }
+
+        notifyObservers();
+    }
+
     public void removeCustomer(String input) {
         if (input == null || input.isBlank()) {
             throw new IllegalArgumentException("Input for removal cannot be empty.");

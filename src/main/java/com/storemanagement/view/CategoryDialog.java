@@ -1,6 +1,5 @@
 package com.storemanagement.view;
 
-import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.*;
 import java.awt.*;
 
@@ -10,56 +9,59 @@ public class CategoryDialog extends JDialog {
     private JButton btnOk;
     private JButton btnCancel;
 
+    private boolean confirmed = false;
+
     public CategoryDialog(Frame owner, String title) {
         super(owner, title, true);
-        setSize(350, 180);
-        setLocationRelativeTo(owner);
-        setResizable(false);
-        applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        initUI();
-    }
 
-    private void initUI() {
-        setLayout(new BorderLayout(10, 10));
+        setLayout(new BorderLayout());
+        setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
-        JPanel formPanel = new JPanel(new GridLayout(2, 1, 10, 10));
-        formPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 10, 20));
-        formPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        JPanel panel = new JPanel(new GridLayout(1, 2, 10, 10));
 
-        JLabel lblName = new JLabel("نام دسته‌بندی جدید:");
-        lblName.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        formPanel.add(lblName);
-
+        panel.add(new JLabel("نام دسته‌بندی:"));
         txtName = new JTextField();
-        txtName.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-        formPanel.add(txtName);
+        panel.add(txtName);
 
-        add(formPanel, BorderLayout.CENTER);
+        add(panel, BorderLayout.CENTER);
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
-        buttonPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        JPanel buttons = new JPanel();
 
         btnOk = new JButton("تایید");
         btnCancel = new JButton("انصراف");
 
-        buttonPanel.add(btnOk);
-        buttonPanel.add(btnCancel);
+        buttons.add(btnOk);
+        buttons.add(btnCancel);
 
-        add(buttonPanel, BorderLayout.SOUTH);
+        add(buttons, BorderLayout.SOUTH);
+
+        btnOk.addActionListener(e -> {
+            confirmed = true;
+            dispose();
+        });
+
+        btnCancel.addActionListener(e -> {
+            confirmed = false;
+            dispose();
+        });
+
+        setSize(300, 150);
+        setLocationRelativeTo(owner);
     }
 
-    public JTextField getTxtName() { return txtName; }
-    public JButton getBtnOk() { return btnOk; }
-    public JButton getBtnCancel() { return btnCancel; }
+    public JTextField getTxtName() {
+        return txtName;
+    }
 
-    public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(new FlatLightLaf());
-            UIManager.put("defaultFont", new Font("Tahoma", Font.PLAIN, 14));
-        } catch (Exception ignored) {}
+    public JButton getBtnOk() {
+        return btnOk;
+    }
 
-        CategoryDialog dialog = new CategoryDialog(null, "Input");
-        dialog.setVisible(true);
-        System.exit(0);
+    public JButton getBtnCancel() {
+        return btnCancel;
+    }
+
+    public boolean isConfirmed() {
+        return confirmed;
     }
 }

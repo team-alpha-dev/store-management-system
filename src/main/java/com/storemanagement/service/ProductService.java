@@ -20,6 +20,16 @@ public class ProductService extends AbstractService {
         notifyObservers();
     }
 
+    public void updateProduct(Product product) {
+        boolean updated = productRepository.update(product);
+
+        if (!updated) {
+            throw new RuntimeException("Product not found");
+        }
+
+        notifyObservers();
+    }
+
     public void removeProduct(String code) {
         productRepository.deleteByCode(code);
         notifyObservers();
