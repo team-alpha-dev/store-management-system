@@ -16,7 +16,7 @@ public class CategoriesView extends JPanel {
 
     public CategoriesView() {
         setLayout(new BorderLayout(10, 10));
-        applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
         initTable();
         initBottomPanel();
