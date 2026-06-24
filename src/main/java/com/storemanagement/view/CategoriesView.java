@@ -2,6 +2,7 @@ package com.storemanagement.view;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
@@ -16,14 +17,14 @@ public class CategoriesView extends JPanel {
 
     public CategoriesView() {
         setLayout(new BorderLayout(10, 10));
-        applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
         initTable();
         initBottomPanel();
     }
 
     private void initTable() {
-        String[] columns = {"شناسه دسته‌بندی", "نام دسته‌بندی"};
+        String[] columns = { "نام دسته‌بندی"};
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -34,14 +35,19 @@ public class CategoriesView extends JPanel {
         categoryTable = new JTable(tableModel);
         categoryTable.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         categoryTable.setRowHeight(30);
+        categoryTable.setFont(new Font("Tahoma", Font.PLAIN, 14));
+        categoryTable.getTableHeader().setFont(new Font("Tahoma", Font.BOLD, 14));
+
+        DefaultTableCellRenderer rightRenderer = new DefaultTableCellRenderer();
+        rightRenderer.setHorizontalAlignment(JLabel.RIGHT);
+        categoryTable.setDefaultRenderer(Object.class, rightRenderer);
 
         JScrollPane scrollPane = new JScrollPane(categoryTable);
-        scrollPane.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         add(scrollPane, BorderLayout.CENTER);
     }
 
     private void initBottomPanel() {
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
         bottomPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
         btnAdd = new JButton("افزودن");
@@ -77,9 +83,9 @@ public class CategoriesView extends JPanel {
 
         JFrame frame = new JFrame("تست پنل دسته‌بندی‌ها");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(600, 400);
-        frame.setLocationRelativeTo(null);
+        frame.setSize(500, 400);
         frame.add(new CategoriesView());
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 }

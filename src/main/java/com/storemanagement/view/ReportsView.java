@@ -1,119 +1,138 @@
 package com.storemanagement.view;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 public class ReportsView extends JPanel {
+
     private JLabel totalRevenueLabel;
     private JLabel totalOrdersLabel;
     private JLabel avgOrderValueLabel;
-
     private JTable topProductsTable;
-    private DefaultTableModel productsTableModel;
-
     private JTable customerSummaryTable;
+    private DefaultTableModel productsTableModel;
     private DefaultTableModel customersTableModel;
-
     private JButton refreshButton;
 
+    private JButton btnExportProducts;
+    private JButton btnExportCustomers;
+
     public ReportsView() {
-        setupUI();
+        setLayout(new BorderLayout(10, 10));
+        applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        initComponents();
+        layoutComponents();
     }
 
-    private void setupUI() {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
-
-
-        JPanel kpiPanel = new JPanel(new GridLayout(1, 3, 10, 10));
-        kpiPanel.setBorder(BorderFactory.createTitledBorder("شاخص‌های پایه فروش"));
-
-        totalRevenueLabel = new JLabel("درآمد کل: 0 تومان", SwingConstants.CENTER);
-        totalOrdersLabel = new JLabel("تعداد سفارش: 0", SwingConstants.CENTER);
-        avgOrderValueLabel = new JLabel("میانگین ارزش سفارش: 0 تومان", SwingConstants.CENTER);
-
-
-        Font kpiFont = new Font("Tahoma", Font.BOLD, 14);
-        totalRevenueLabel.setFont(kpiFont);
-        totalOrdersLabel.setFont(kpiFont);
-        avgOrderValueLabel.setFont(kpiFont);
-
-        kpiPanel.add(totalRevenueLabel);
-        kpiPanel.add(totalOrdersLabel);
-        kpiPanel.add(avgOrderValueLabel);
-
-        add(kpiPanel, BorderLayout.NORTH);
-
-
-        JPanel tablesPanel = new JPanel(new GridLayout(2, 1, 10, 10));
-
+    private void initComponents() {
+        totalRevenueLabel = new JLabel("0");
+        totalOrdersLabel = new JLabel("0");
+        avgOrderValueLabel = new JLabel("0");
 
         String[] productCols = {"کد کالا", "نام کالا", "تعداد فروخته شده"};
-        productsTableModel = new DefaultTableModel(productCols, 0);
+        productsTableModel = new DefaultTableModel(productCols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
         topProductsTable = new JTable(productsTableModel);
-        JPanel topProductsPanel = new JPanel(new BorderLayout());
-        topProductsPanel.setBorder(BorderFactory.createTitledBorder("کالاهای پرفروش"));
-        topProductsPanel.add(new JScrollPane(topProductsTable), BorderLayout.CENTER);
-        tablesPanel.add(topProductsPanel);
-
+        setupTableAlignment(topProductsTable);
 
         String[] customerCols = {"نام مشتری", "تعداد خرید", "مجموع مبلغ خرید"};
-        customersTableModel = new DefaultTableModel(customerCols, 0);
+        customersTableModel = new DefaultTableModel(customerCols, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
         customerSummaryTable = new JTable(customersTableModel);
-        JPanel customerSummaryPanel = new JPanel(new BorderLayout());
-        customerSummaryPanel.setBorder(BorderFactory.createTitledBorder("خلاصه خرید مشتریان"));
-        customerSummaryPanel.add(new JScrollPane(customerSummaryTable), BorderLayout.CENTER);
-        tablesPanel.add(customerSummaryPanel);
+        setupTableAlignment(customerSummaryTable);
+
+        refreshButton = new JButton("به‌روزرسانی گزارش‌ها");
+
+        btnExportProducts = new JButton("خروجی گزارش کالاهای پرفروش");
+        btnExportCustomers = new JButton("خروجی گزارش وضعیت مشتریان");
+    }
+
+    private void setupTableAlignment(JTable table) {
+        table.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        table.setRowHeight(30);
+
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        table.setDefaultRenderer(Object.class, centerRenderer);
+        if (table.getTableHeader() != null) {
+            table.getTableHeader().setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        }
+    }
+
+    private void layoutComponents() {
+        JPanel kpiPanel = new JPanel(new GridLayout(1, 3, 10, 10));
+        kpiPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        kpiPanel.add(createKPICard("درآمد کل", totalRevenueLabel));
+        kpiPanel.add(createKPICard("تعداد کل سفارشات", totalOrdersLabel));
+        kpiPanel.add(createKPICard("میانگین ارزش سفارش", avgOrderValueLabel));
+        add(kpiPanel, BorderLayout.NORTH);
+
+        JPanel tablesPanel = new JPanel(new GridLayout(2, 1, 10, 10));
+        tablesPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+
+        JPanel prodSection = new JPanel(new BorderLayout(5, 5));
+        prodSection.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        prodSection.setBorder(BorderFactory.createTitledBorder("کالاهای پرفروش"));
+        prodSection.add(new JScrollPane(topProductsTable), BorderLayout.CENTER);
+
+        JPanel prodBtnPane = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        prodBtnPane.add(btnExportProducts);
+        prodSection.add(prodBtnPane, BorderLayout.SOUTH);
+        tablesPanel.add(prodSection);
+
+        JPanel custSection = new JPanel(new BorderLayout(5, 5));
+        custSection.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        custSection.setBorder(BorderFactory.createTitledBorder("وضعیت و خلاصه خرید مشتریان"));
+        custSection.add(new JScrollPane(customerSummaryTable), BorderLayout.CENTER);
+
+        JPanel custBtnPane = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        custBtnPane.add(btnExportCustomers);
+        custSection.add(custBtnPane, BorderLayout.SOUTH);
+        tablesPanel.add(custSection);
 
         add(tablesPanel, BorderLayout.CENTER);
 
-
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        refreshButton = new JButton("بروزرسانی گزارش‌ها");
+        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         bottomPanel.add(refreshButton);
         add(bottomPanel, BorderLayout.SOUTH);
-
-
-        applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
     }
 
+    private JPanel createKPICard(String title, JLabel valueLabel) {
+        JPanel panel = new JPanel(new BorderLayout(5, 5));
+        panel.setBorder(BorderFactory.createEtchedBorder());
 
-    public JLabel getTotalRevenueLabel() { return totalRevenueLabel; }
-    public JLabel getTotalOrdersLabel() { return totalOrdersLabel; }
-    public JLabel getAvgOrderValueLabel() { return avgOrderValueLabel; }
-    public JTable getTopProductsTable() { return topProductsTable; }
+        JLabel titleLabel = new JLabel(title, SwingConstants.CENTER);
+        titleLabel.setFont(new Font("Tahoma", Font.PLAIN, 12));
+
+        valueLabel.setHorizontalAlignment(SwingConstants.CENTER);
+        valueLabel.setFont(new Font("Tahoma", Font.BOLD, 16));
+
+        panel.add(titleLabel, BorderLayout.NORTH);
+        panel.add(valueLabel, BorderLayout.CENTER);
+
+        return panel;
+    }
+
+    public void updateKPILabels(long totalRevenue, int totalOrders, long avgOrderValue) {
+        totalRevenueLabel.setText(String.format("%,d تومان", totalRevenue));
+        totalOrdersLabel.setText(String.valueOf(totalOrders));
+        avgOrderValueLabel.setText(String.format("%,d تومان", avgOrderValue));
+    }
+
     public DefaultTableModel getProductsTableModel() { return productsTableModel; }
-    public JTable getCustomerSummaryTable() { return customerSummaryTable; }
     public DefaultTableModel getCustomersTableModel() { return customersTableModel; }
     public JButton getRefreshButton() { return refreshButton; }
-
-    public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(new com.formdev.flatlaf.FlatLightLaf());
-            java.util.Enumeration<Object> keys = UIManager.getDefaults().keys();
-            Font font = new Font("Tahoma", Font.PLAIN, 12);
-            while (keys.hasMoreElements()) {
-                Object key = keys.nextElement();
-                Object value = UIManager.get(key);
-                if (value instanceof javax.swing.plaf.FontUIResource) {
-                    UIManager.put(key, font);
-                }
-            }
-        } catch (Exception ex) {
-            ex.printStackTrace();
-        }
-
-        SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("تست پنل گزارش‌ها");
-            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            ReportsView view = new ReportsView();
-            frame.add(view);
-            frame.applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
-            frame.setSize(800, 600);
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        });
-    }
-
+    public JButton getBtnExportProducts() { return btnExportProducts; }
+    public JButton getBtnExportCustomers() { return btnExportCustomers; }
 }

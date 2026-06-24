@@ -15,8 +15,13 @@ public class ProductService extends AbstractService {
     }
 
     public void createProduct(Product product) {
+        String nextCode = productRepository.generateNextCode();
+        product.setCode(nextCode);
+
+
         Validators.validateProduct(product);
         productRepository.save(product);
+
         notifyObservers();
     }
 

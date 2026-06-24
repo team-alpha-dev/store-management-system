@@ -1,7 +1,10 @@
 package com.storemanagement.util;
 
 import com.storemanagement.model.*;
+import com.storemanagement.repository.ProductRepository;
+
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 public class Validators {
@@ -84,6 +87,16 @@ public class Validators {
         List<OrderItem> items = order.getItems();
         if (items == null || items.isEmpty())
             throw new IllegalArgumentException("Order must contain at least one item");
+    }
+
+    public static void validateLoadedCart(Map<String,OrderItem> cartItems, ProductRepository productRepository) {
+        cartItems.entrySet().removeIf(entry -> {
+            boolean exists = productRepository.findByCode(entry.getKey()).isPresent();
+            if (!exists) {
+                System.out.println("Product " + entry.getKey() + " not found in repository. Skipping.");
+            }
+            return !exists;
+        });
     }
 
     public static void validateOrderItem(OrderItem orderItem) {

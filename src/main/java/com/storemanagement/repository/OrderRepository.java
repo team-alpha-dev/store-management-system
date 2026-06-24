@@ -12,19 +12,22 @@ public class OrderRepository {
 
     private static final String FILE_PATH = "data/orders.json";
 
+    // 🟢 اصلاح اساسی: جلوگیری از null بودن و ساخت یک ArrayList قابل تغییر (Mutable)
     public List<Order> findAll() {
-        return FileUtils.readListFromFile(FILE_PATH, Order.class);
+        List<Order> orders = FileUtils.readListFromFile(FILE_PATH, Order.class);
+        return orders != null ? new ArrayList<>(orders) : new ArrayList<>();
     }
 
     public void save(Order order) {
-        List<Order> orders = findAll();
+        List<Order> orders = findAll(); // اکنون کاملاً امن است و هیچگاه null نیست
+
         boolean exists = orders.stream()
                 .anyMatch(o -> o.getId().equals(order.getId()));
 
         if (!exists) {
             order.recalculateTotalAmount();
-            orders.add(order);
-            FileUtils.writeToFile(FILE_PATH, orders);
+            orders.add(order); // بدون مشکل فاکتور جدید به لیست قبلی‌ها اضافه می‌شود
+            FileUtils.writeToFile(FILE_PATH, orders); // کل لیست ذخیره می‌شود
             System.out.println("Order with ID " + order.getId() + " saved successfully.");
         } else {
             System.out.println("Order with ID " + order.getId() + " already exists.");

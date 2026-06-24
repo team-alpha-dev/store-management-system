@@ -5,6 +5,7 @@ import com.storemanagement.repository.CustomerRepository;
 import com.storemanagement.util.Validators;
 
 import java.util.List;
+import java.util.Optional;
 
 public class CustomerService extends AbstractService {
 
@@ -18,6 +19,11 @@ public class CustomerService extends AbstractService {
         Validators.validateCustomer(customer);
         customerRepository.save(customer);
         notifyObservers();
+    }
+
+    public Optional<Customer> findCustomerById(String id) {
+
+        return customerRepository.findById(id);
     }
 
     public void updateCustomer(Customer customer) {

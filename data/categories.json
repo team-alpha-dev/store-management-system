@@ -1,19 +1,10 @@
 [ {
-  "id" : "2",
-  "name" : "Books"
+  "id" : "CAT-1782328986328",
+  "name" : "لوازم الکترونیکی"
 }, {
-  "id" : "1",
-  "name" : "Electronics"
+  "id" : "CAT-1782328996206",
+  "name" : "لوازم التحریر"
 }, {
-  "id" : "2",
-  "name" : "Books"
-}, {
-  "id" : "1",
-  "name" : "Electronics"
-}, {
-  "id" : "2",
-  "name" : "Books"
-}, {
-  "id" : "1",
-  "name" : "Electronics"
+  "id" : "CAT-1782329006626",
+  "name" : "تنقلات"
 } ]

@@ -2,6 +2,7 @@ package com.storemanagement.view;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
@@ -13,18 +14,32 @@ public class CustomersView extends JPanel {
     private JButton btnEdit;
     private JButton btnDelete;
     private JButton btnRefresh;
+    private JTextField searchCustomerText;
 
     public CustomersView() {
         setLayout(new BorderLayout(10, 10));
         applyComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
-
+        TopPanel();
         initTable();
         initBottomPanel();
     }
 
-    private void initTable() {
+    private void TopPanel(){
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
+        topPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
+        searchCustomerText = new JTextField(15);
+        searchCustomerText.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+
+        JLabel searchCustomerLabel = new JLabel("جستجوی مشتری: ");
+
+        topPanel.add(searchCustomerLabel);
+        topPanel.add(searchCustomerText);
+        add(topPanel, BorderLayout.NORTH);
+    }
+
+    private void initTable() {
         String[] columns = {
                 "شناسه مشتری",
                 "نام",
@@ -42,6 +57,12 @@ public class CustomersView extends JPanel {
         customerTable = new JTable(tableModel);
         customerTable.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         customerTable.setRowHeight(30);
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < customerTable.getColumnCount(); i++) {
+            customerTable.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+        }
 
         JScrollPane scrollPane = new JScrollPane(customerTable);
         scrollPane.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
@@ -50,7 +71,6 @@ public class CustomersView extends JPanel {
     }
 
     private void initBottomPanel() {
-
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 10));
         bottomPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
@@ -97,8 +117,15 @@ public class CustomersView extends JPanel {
         return btnRefresh;
     }
 
-    public static void main(String[] args) {
+    public String getSearchCustomerText() {
+        return searchCustomerText.getText();
+    }
 
+    public JTextField getTxtSearchCustomer() {
+        return searchCustomerText;
+    }
+
+    public static void main(String[] args) {
         try {
             UIManager.setLookAndFeel(new FlatLightLaf());
             UIManager.put("defaultFont", new Font("Tahoma", Font.PLAIN, 14));

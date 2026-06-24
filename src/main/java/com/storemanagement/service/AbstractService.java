@@ -17,6 +17,7 @@ public class AbstractService implements Subject {
     }
 
     @Override
+    // استفاده از پلی مورفیسم
     public void notifyObservers() {
         for (Observer observer : observers)
             observer.update();

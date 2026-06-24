@@ -5,51 +5,72 @@ import java.awt.*;
 
 public class CategoryDialog extends JDialog {
 
-    private JTextField txtName;
+    private JTextArea txtName;
     private JButton btnOk;
     private JButton btnCancel;
 
-    private boolean confirmed = false;
-
     public CategoryDialog(Frame owner, String title) {
         super(owner, title, true);
+        initializeUI();
+    }
 
-        setLayout(new BorderLayout());
-        setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+    private void initializeUI() {
+        JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        mainPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
-        JPanel panel = new JPanel(new GridLayout(1, 2, 10, 10));
+        JPanel formPanel = new JPanel(new BorderLayout(8, 8));
+        formPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
-        panel.add(new JLabel("نام دسته‌بندی:"));
-        txtName = new JTextField();
-        panel.add(txtName);
+        JLabel lblName = new JLabel("نام دسته‌بندی:");
+        lblName.setFont(new Font("Tahoma", Font.BOLD, 13));
+        lblName.setHorizontalAlignment(SwingConstants.RIGHT);
 
-        add(panel, BorderLayout.CENTER);
 
-        JPanel buttons = new JPanel();
+        txtName = new JTextArea();
+        txtName.setFont(new Font("Tahoma", Font.PLAIN, 14));
+        txtName.setLineWrap(true);
+        txtName.setWrapStyleWord(true);
+        txtName.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6)); // فاصله متن از لبه‌های باکس
+
+        JScrollPane scrollPane = new JScrollPane(txtName);
+        scrollPane.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+
+        formPanel.add(lblName, BorderLayout.NORTH);
+        formPanel.add(scrollPane, BorderLayout.CENTER);
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        buttonPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
         btnOk = new JButton("تایید");
         btnCancel = new JButton("انصراف");
 
-        buttons.add(btnOk);
-        buttons.add(btnCancel);
+        btnOk.setBackground(new Color(46, 204, 113));
+        btnOk.setForeground(Color.WHITE);
+        btnOk.setFocusPainted(false);
+        btnOk.setPreferredSize(new Dimension(85, 32));
+        btnOk.setFont(new Font("Tahoma", Font.BOLD, 13));
 
-        add(buttons, BorderLayout.SOUTH);
+        btnCancel.setBackground(new Color(149, 165, 166));
+        btnCancel.setForeground(Color.WHITE);
+        btnCancel.setFocusPainted(false);
+        btnCancel.setPreferredSize(new Dimension(85, 32));
+        btnCancel.setFont(new Font("Tahoma", Font.PLAIN, 13));
 
-        btnOk.addActionListener(e -> {
-            confirmed = true;
-            dispose();
-        });
+        buttonPanel.add(btnOk);
+        buttonPanel.add(btnCancel);
 
-        btnCancel.addActionListener(e -> {
-            confirmed = false;
-            dispose();
-        });
+        mainPanel.add(formPanel, BorderLayout.CENTER);
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
 
-        setSize(300, 150);
-        setLocationRelativeTo(owner);
+        setContentPane(mainPanel);
+        pack(); // تنظیم خودکار سایز دیالوگ بر اساس محتویات
+        setResizable(false);
+        setLocationRelativeTo(getParent());
     }
 
-    public JTextField getTxtName() {
+
+    public JTextArea getTxtName() {
         return txtName;
     }
 
@@ -59,9 +80,5 @@ public class CategoryDialog extends JDialog {
 
     public JButton getBtnCancel() {
         return btnCancel;
-    }
-
-    public boolean isConfirmed() {
-        return confirmed;
     }
 }

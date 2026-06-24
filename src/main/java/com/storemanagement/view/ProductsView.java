@@ -2,6 +2,7 @@ package com.storemanagement.view;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import javax.swing.*;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
@@ -15,8 +16,6 @@ public class ProductsView extends JPanel {
     private JButton btnEdit;
     private JButton btnDelete;
     private JButton btnLowStock;
-    private JButton btnImportCSV;
-    private JButton btnExportCSV;
     private JButton btnRefresh;
 
     public ProductsView() {
@@ -57,6 +56,13 @@ public class ProductsView extends JPanel {
         productTable = new JTable(tableModel);
         productTable.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         productTable.setRowHeight(30);
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < productTable.getColumnCount(); i++) {
+            productTable.getColumnModel().getColumn(i).setCellRenderer(centerRenderer);
+        }
+
 
         JScrollPane scrollPane = new JScrollPane(productTable);
         scrollPane.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
@@ -72,8 +78,6 @@ public class ProductsView extends JPanel {
         btnEdit = new JButton("ویرایش");
         btnDelete = new JButton("حذف");
         btnLowStock = new JButton("کمبود موجودی");
-        btnImportCSV = new JButton("ورود CSV");
-        btnExportCSV = new JButton("خروج CSV");
         btnRefresh = new JButton("رفرش");
 
         btnAdd.setBackground(new Color(46, 204, 113));
@@ -85,8 +89,6 @@ public class ProductsView extends JPanel {
         bottomPanel.add(btnEdit);
         bottomPanel.add(btnDelete);
         bottomPanel.add(btnLowStock);
-        bottomPanel.add(btnImportCSV);
-        bottomPanel.add(btnExportCSV);
         bottomPanel.add(btnRefresh);
 
         add(bottomPanel, BorderLayout.SOUTH);
@@ -100,8 +102,6 @@ public class ProductsView extends JPanel {
     public JButton getBtnEdit() { return btnEdit; }
     public JButton getBtnDelete() { return btnDelete; }
     public JButton getBtnLowStock() { return btnLowStock; }
-    public JButton getBtnImportCSV() { return btnImportCSV; }
-    public JButton getBtnExportCSV() { return btnExportCSV; }
     public JButton getBtnRefresh() { return btnRefresh; }
 
     public static void main(String[] args) {

@@ -71,16 +71,16 @@ public class CustomerDialog extends JDialog {
         return confirmed;
     }
 
-    public String getFirstName() {
-        return firstNameField.getText().trim();
+    public JTextField getFirstName() {
+        return firstNameField;
     }
 
-    public String getLastName() {
-        return lastNameField.getText().trim();
+    public JTextField getLastName() {
+        return lastNameField;
     }
 
-    public String getPhone() {
-        return phoneField.getText().trim();
+    public JTextField getPhone() {
+        return phoneField;
     }
 
     public void setFirstName(String name) {

@@ -14,7 +14,6 @@ public class PurchaseHistoryView extends JPanel {
     private JButton deleteButton;
     private JButton bulkDeleteButton;
     private JButton refreshButton;
-    // این همون دکمه خجالتیه که قایمش کرده بودی!
     private JButton btnExportPdf;
 
     public PurchaseHistoryView() {
@@ -82,7 +81,6 @@ public class PurchaseHistoryView extends JPanel {
     public JButton getDeleteButton() { return deleteButton; }
     public JButton getBulkDeleteButton() { return bulkDeleteButton; }
     public JButton getRefreshButton() { return refreshButton; }
-    // اینم متد گتری که جا مونده بود تا Controller بتونه روش کلیک‌لیسنر بندازه:
     public JButton getBtnExportPdf() { return btnExportPdf; }
 
     public static void main(String[] args) {

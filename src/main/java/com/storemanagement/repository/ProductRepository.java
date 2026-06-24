@@ -13,6 +13,23 @@ public class ProductRepository {
         return FileUtils.readListFromFile(FILE_PATH, Product.class);
     }
 
+    public String generateNextCode() {
+        List<Product> products = findAll();
+        int maxId = 0;
+        for (Product p : products) {
+            if (p.getCode() != null && p.getCode().startsWith("PRD-")) {
+                try {
+                    int idNum = Integer.parseInt(p.getCode().substring(4));
+                    if (idNum > maxId) {
+                        maxId = idNum;
+                    }
+                } catch (NumberFormatException ignored) {}
+            }
+        }
+        return "PRD-" + (maxId + 1);
+    }
+
+
     public void save(Product product) {
         List<Product> products = findAll();
 
@@ -24,7 +41,6 @@ public class ProductRepository {
             FileUtils.writeToFile(FILE_PATH, products);
         }
     }
-
     public Optional<Product> findByCode(String code) {
         return findAll()
                 .stream()
@@ -57,7 +73,6 @@ public class ProductRepository {
             productToUpdate.setPrice(updatedProduct.getPrice());
             productToUpdate.setStock(updatedProduct.getStock());
             productToUpdate.setCategoryId(updatedProduct.getCategoryId());
-            // Set other fields if necessary and if they exist in updatedProduct
             FileUtils.writeToFile(FILE_PATH, products);
             return true;
         }

@@ -1,19 +1,19 @@
 [ {
-  "code" : "P3",
-  "name" : "Keyboard",
-  "price" : 800000,
-  "stock" : 30,
-  "categoryId" : "1"
+  "code" : "PRD-1",
+  "name" : "چیپس چیتوز (500 گرمی)",
+  "price" : 3500000,
+  "stock" : 100,
+  "categoryId" : "CAT-1782329006626"
 }, {
-  "code" : "P1",
-  "name" : "Laptop",
-  "price" : 20000000,
-  "stock" : 10,
-  "categoryId" : "1"
+  "code" : "PRD-2",
+  "name" : "مانیتور گیمینگ",
+  "price" : 150000000,
+  "stock" : 18,
+  "categoryId" : "CAT-1782328986328"
 }, {
-  "code" : "P2",
-  "name" : "Mouse",
-  "price" : 500000,
-  "stock" : 20,
-  "categoryId" : "1"
+  "code" : "PRD-3",
+  "name" : "دسته بازی",
+  "price" : 750000,
+  "stock" : 25,
+  "categoryId" : "CAT-1782328986328"
 } ]
