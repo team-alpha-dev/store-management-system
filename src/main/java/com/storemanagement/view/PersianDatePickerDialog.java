@@ -96,7 +96,6 @@ public class PersianDatePickerDialog extends JDialog {
         daysPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         calendarWrapper.add(daysPanel, BorderLayout.CENTER);
 
-        // --- 🟢 بخش جدید: ساخت پنل انتخاب ساعت و دقیقه ---
         JPanel timePanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
         timePanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         timePanel.setBorder(BorderFactory.createTitledBorder("انتخاب زمان"));
@@ -119,7 +118,6 @@ public class PersianDatePickerDialog extends JDialog {
         timePanel.add(new JLabel(" : "));
         timePanel.add(minuteSpinner);
 
-        // ترکیب تقویم و بخش زمان در یک کانتینر مرکزی
         JPanel centerContainer = new JPanel(new BorderLayout(0, 5));
         centerContainer.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         centerContainer.add(calendarWrapper, BorderLayout.CENTER);
@@ -148,7 +146,6 @@ public class PersianDatePickerDialog extends JDialog {
             if (selectedDay > 0) {
                 int hour = (int) hourSpinner.getValue();
                 int minute = (int) minuteSpinner.getValue();
-                // خروجی نهایی به ساختار: YYYY/MM/DD HH:mm تبدیل می‌شود
                 finalDate = String.format("%04d/%02d/%02d %02d:%02d", currentYear, currentMonth + 1, selectedDay, hour, minute);
                 dispose();
             } else {
