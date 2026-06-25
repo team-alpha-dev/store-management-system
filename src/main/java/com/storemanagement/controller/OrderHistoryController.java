@@ -64,8 +64,28 @@ public class OrderHistoryController implements Observer, OrderHistoryView.OrderH
 
             if (order.getOrderDate() != null && !order.getOrderDate().isBlank()) {
                 String orderDateTime = order.getOrderDate();
-                String startBound = fromDate.isEmpty() ? "0000/00/00 00:00:00" : fromDate + " 00:00:00";
-                String endBound = toDate.isEmpty() ? "9999/12/30 23:59:59" : toDate + " 23:59:59";
+
+                // 🟢 پردازش هوشمند بازه زمانی شروع (From Date)
+                String startBound;
+                if (fromDate.isEmpty()) {
+                    startBound = "0000/00/00 00:00:00";
+                } else if (fromDate.contains(" ")) {
+                    // اگر فرمت تاریخ جدید همراه ساعت باشد (مانند: 1405/04/01 12:30) ثانیه را اضافه میکند
+                    startBound = fromDate + ":00";
+                } else {
+                    startBound = fromDate + " 00:00:00";
+                }
+
+                // 🟢 پردازش هوشمند بازه زمانی پایان (To Date)
+                String endBound;
+                if (toDate.isEmpty()) {
+                    endBound = "9999/12/30 23:59:59";
+                } else if (toDate.contains(" ")) {
+                    // ثانیه پایانی را اضافه میکند تا فاکتورهای دقیقاً آن دقیقه هم فیلتر شوند
+                    endBound = toDate + ":59";
+                } else {
+                    endBound = toDate + " 23:59:59";
+                }
 
                 if (!DateUtils.isDateRange(orderDateTime, startBound, endBound)) {
                     return false;

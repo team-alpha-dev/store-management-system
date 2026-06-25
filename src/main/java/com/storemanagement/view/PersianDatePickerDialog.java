@@ -12,6 +12,8 @@ public class PersianDatePickerDialog extends JDialog {
 
     private JComboBox<Integer> yearCombo;
     private JComboBox<String> monthCombo;
+    private JSpinner hourSpinner;
+    private JSpinner minuteSpinner;
     private JPanel daysPanel;
     private JButton btnConfirm;
     private JButton btnCancel;
@@ -93,18 +95,48 @@ public class PersianDatePickerDialog extends JDialog {
         daysPanel = new JPanel(new GridLayout(6, 7, 3, 3));
         daysPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
         calendarWrapper.add(daysPanel, BorderLayout.CENTER);
-        add(calendarWrapper, BorderLayout.CENTER);
+
+        // --- 🟢 بخش جدید: ساخت پنل انتخاب ساعت و دقیقه ---
+        JPanel timePanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
+        timePanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        timePanel.setBorder(BorderFactory.createTitledBorder("انتخاب زمان"));
+
+        PersianCalendar timeCal = new PersianCalendar();
+        int currentHour = timeCal.get(PersianCalendar.HOUR_OF_DAY);
+        int currentMinute = timeCal.get(PersianCalendar.MINUTE);
+
+        SpinnerNumberModel hourModel = new SpinnerNumberModel(currentHour, 0, 23, 1);
+        SpinnerNumberModel minuteModel = new SpinnerNumberModel(currentMinute, 0, 59, 1);
+
+        hourSpinner = new JSpinner(hourModel);
+        minuteSpinner = new JSpinner(minuteModel);
+
+        hourSpinner.setEditor(new JSpinner.NumberEditor(hourSpinner, "00"));
+        minuteSpinner.setEditor(new JSpinner.NumberEditor(minuteSpinner, "00"));
+
+        timePanel.add(new JLabel("ساعت:"));
+        timePanel.add(hourSpinner);
+        timePanel.add(new JLabel(" : "));
+        timePanel.add(minuteSpinner);
+
+        // ترکیب تقویم و بخش زمان در یک کانتینر مرکزی
+        JPanel centerContainer = new JPanel(new BorderLayout(0, 5));
+        centerContainer.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
+        centerContainer.add(calendarWrapper, BorderLayout.CENTER);
+        centerContainer.add(timePanel, BorderLayout.SOUTH);
+
+        add(centerContainer, BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
         bottomPanel.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
 
-        btnConfirm = new JButton("تایید تاریخ");
-        btnConfirm.setBackground(new Color(46, 204, 113)); // سبز خوش‌رنگ
+        btnConfirm = new JButton("تایید تاریخ و زمان");
+        btnConfirm.setBackground(new Color(46, 204, 113));
         btnConfirm.setForeground(Color.WHITE);
         btnConfirm.setFont(new Font("Tahoma", Font.BOLD, 12));
 
         btnCancel = new JButton("انصراف");
-        btnCancel.setBackground(new Color(192, 57, 43)); // قرمز
+        btnCancel.setBackground(new Color(192, 57, 43));
         btnCancel.setForeground(Color.WHITE);
         btnCancel.setFont(new Font("Tahoma", Font.PLAIN, 12));
 
@@ -114,7 +146,10 @@ public class PersianDatePickerDialog extends JDialog {
 
         btnConfirm.addActionListener(e -> {
             if (selectedDay > 0) {
-                finalDate = String.format("%04d/%02d/%02d", currentYear, currentMonth + 1, selectedDay);
+                int hour = (int) hourSpinner.getValue();
+                int minute = (int) minuteSpinner.getValue();
+                // خروجی نهایی به ساختار: YYYY/MM/DD HH:mm تبدیل می‌شود
+                finalDate = String.format("%04d/%02d/%02d %02d:%02d", currentYear, currentMonth + 1, selectedDay, hour, minute);
                 dispose();
             } else {
                 JOptionPane.showMessageDialog(this, "لطفاً ابتدا یک روز را انتخاب کنید.", "توجه", JOptionPane.WARNING_MESSAGE);
